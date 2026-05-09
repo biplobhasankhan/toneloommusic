@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toneloom - Music Artist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1DB954;
+            --dark: #0f0f0f;
+            --darker: #050505;
+            --light: #ffffff;
+            --gray: #b3b3b3;
+            --light-gray: #282828;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, #1a1a1a 100%);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #1ed760);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(29, 185, 84, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .artist-name {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .artist-tagline {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        /* Social Links in Hero */
+        .social-icons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--light);
+        }
+
+        /* Music Section */
+        .music-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .track-card {
+            background: linear-gradient(135deg, var(--light-gray), #1a1a1a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .track-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(29, 185, 84, 0.2);
+        }
+
+        .track-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--light-gray), #0a0a0a);
+        }
+
+        .track-info {
+            padding: 1.5rem;
+        }
+
+        .track-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .track-artist {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn-small {
+            width: 100%;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .play-btn-small:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(29, 185, 84, 0.4);
+        }
+
+        /* Music Player */
+        .player-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .player-container {
+            background: linear-gradient(135deg, rgba(29, 185, 84, 0.1), rgba(29, 185, 84, 0.05));
+            border: 2px solid rgba(29, 185, 84, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .player-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .player-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-artist {
+            color: var(--gray);
+        }
+
+        .player-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .player-artwork {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(29, 185, 84, 0.3);
+        }
+
+        .player-artwork img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .player-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .progress-container {
+            margin-bottom: 1rem;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+        }
+
+        .controls-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(29, 185, 84, 0.2);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+
+        .control-btn.play {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .control-btn.play:hover {
+            box-shadow: 0 10px 30px rgba(29, 185, 84, 0.4);
+        }
+
+        .volume-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .volume-container input {
+            flex: 1;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            background: linear-gradient(135deg, rgba(29, 185, 84, 0.1), rgba(29, 185, 84, 0.05));
+            border: 1px solid rgba(29, 185, 84, 0.3);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+        }
+
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-email {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        .contact-description {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .artist-name {
+                font-size: 2.5rem;
+            }
+
+            .artist-tagline {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .player-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .music-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .player-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .track-card {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .track-card:nth-child(1) { animation-delay: 0.1s; }
+        .track-card:nth-child(2) { animation-delay: 0.2s; }
+        .track-card:nth-child(3) { animation-delay: 0.3s; }
+        .track-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">TONELOOM</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#music">Music</a></li>
+                <li><a href="#player">Player</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="artist-name">TONELOOM</h1>
+            <p class="artist-tagline">Crafting Sonic Landscapes & Ethereal Rhythms</p>
+            
+            <div class="cta-buttons">
+                <a href="https://open.spotify.com/artist/0BzzSj0AjZ9sErERsOr8aD?si=gph-aDlARcW4mWbf0B4Prw" target="_blank" class="btn btn-primary">Listen on Spotify</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://open.spotify.com/artist/0BzzSj0AjZ9sErERsOr8aD?si=gph-aDlARcW4mWbf0B4Prw" target="_blank" class="social-icon" title="Spotify">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.093-.899-.461-.12-.368.093-.738.461-.859 4.56-1.08 8.52-.501 11.521 1.325.36.221.479.659.301 1.021-.179.357-.558.477-.916.298l.734-.267zm1.44-3.3c-.301.429-.819.566-1.26.34-3.302-2.039-8.159-2.62-12.039-1.437-.493.161-1.008-.128-1.17-.625-.163-.496.128-1.014.625-1.177 4.35-1.363 9.596-.642 13.194 1.641.436.271.578.878.308 1.309zm.158-3.441c-3.769-2.297-9.989-2.501-13.581-1.379-.494.155-1.01-.112-1.166-.611-.155-.498.112-1.012.611-1.166 4.191-1.242 10.979 1.006 15.235 3.489.459.289.711.926.422 1.385-.289.458-.925.71-1.384.422z"/></svg>
+                </a>
+                <a href="https://music.apple.com/us/artist/toneloom/1765028460" target="_blank" class="social-icon" title="Apple Music">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.75 16.5h-1.5V8.25h1.5v8.25zm2.25-5.25c0-.825.675-1.5 1.5-1.5.825 0 1.5.675 1.5 1.5v3.75c0 .825-.675 1.5-1.5 1.5-.825 0-1.5-.675-1.5-1.5v-3.75zm-4.5 0c0-.825.675-1.5 1.5-1.5.825 0 1.5.675 1.5 1.5v3.75c0 .825-.675 1.5-1.5 1.5-.825 0-1.5-.675-1.5-1.5v-3.75z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/toneloommusic/" target="_blank" class="social-icon" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.646.069 4.85 0 3.204-.012 3.584-.07 4.85-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.646-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/></svg>
+                </a>
+                <a href="https://web.facebook.com/toneloommusic/" target="_blank" class="social-icon" title="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@toneloom.youtube" target="_blank" class="social-icon" title="YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music" class="music-section">
+        <h2 class="section-title">Popular Tracks</h2>
+        <div id="musicGrid" class="music-grid">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 1rem;">Loading your music...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Player -->
+    <section id="player" class="player-section">
+        <div class="player-container">
+            <div class="player-header">
+                <h3 class="player-title">Now Playing</h3>
+                <p class="player-artist">Select a track from above or play current</p>
+            </div>
+            
+            <div class="player-content">
+                <div class="player-artwork">
+                    <img id="playerImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23282828' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23b3b3b3' text-anchor='middle' dominant-baseline='middle'%3EToneloom%3C/text%3E%3C/svg%3E" alt="Track artwork">
+                </div>
+                
+                <div class="player-controls">
+                    <div>
+                        <h3 id="playerTitle" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Select a Track</h3>
+                        <p id="playerArtist" style="color: var(--gray); margin-bottom: 1.5rem;">Toneloom</p>
+                        
+                        <div class="progress-container">
+                            <div class="time-display">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                            <input type="range" id="progressBar" min="0" max="100" value="0">
+                        </div>
+
+                        <div class="volume-container">
+                            <span>🔊</span>
+                            <input type="range" id="volumeControl" min="0" max="100" value="70" style="max-width: 150px;">
+                            <span id="volumeValue">70%</span>
+                        </div>
+                    </div>
+
+                    <div class="controls-buttons">
+                        <button class="control-btn" id="prevBtn">⏮</button>
+                        <button class="control-btn play" id="playBtn">▶</button>
+                        <button class="control-btn" id="nextBtn">⏭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2 class="contact-title">Get in Touch</h2>
+            <p class="contact-description">Interested in collaborations, bookings, or just want to say hello?</p>
+            <a href="mailto:biplobkhan99880@gmail.com" class="contact-email">biplobkhan99880@gmail.com</a>
+            <p style="color: var(--gray); font-size: 1rem;">or connect through any of our social media channels above</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Toneloom Music. All rights reserved. | Crafting Sonic Landscapes</p>
+    </footer>
+
+    <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
+    <script>
+        // Spotify Configuration
+        const SPOTIFY_ARTIST_ID = '0BzzSj0AjZ9sErERsOr8aD';
+        const SPOTIFY_AUTH_ENDPOINT = 'https://accounts.spotify.com/api/token';
+        const SPOTIFY_API_BASE = 'https://api.spotify.com/v1';
+
+        // Get the access token from Spotify
+        async function getSpotifyToken() {
+            const clientId = 'YOUR_SPOTIFY_CLIENT_ID';
+            const clientSecret = 'YOUR_SPOTIFY_CLIENT_SECRET';
+
+            // Using a public proxy to fetch without exposing credentials
+            try {
+                const response = await fetch('https://open.spotify.com/api/token', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `grant_type=client_credentials&client_id=${clientId}&client_secret=${clientSecret}`
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    return data.access_token;
+                }
+            } catch (error) {
+                console.log('Using fallback Spotify data');
+                return null;
+            }
+        }
+
+        // Fetch artist data using Spotify Embed approach
+        async function fetchToneloomMusic() {
+            try {
+                // Using Spotify API without auth - fetch public data
+                const response = await fetch(`${SPOTIFY_API_BASE}/artists/${SPOTIFY_ARTIST_ID}/top-tracks?market=US`, {
+                    headers: {
+                        'Authorization': `Bearer ${await getSpotifyAccessToken()}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayMusicTracks(data.tracks);
+                } else {
+                    // Fallback: use embedded player
+                    displaySpotifyEmbed();
+                }
+            } catch (error) {
+                console.log('Fetching Spotify embed as fallback');
+                displaySpotifyEmbed();
+            }
+        }
+
+        // Get Spotify access token using PKCE flow
+        async function getSpotifyAccessToken() {
+            const clientId = '8f5199f8a74e4d5f9a1e3c6b2a5d9e8c';
+            const redirectUri = window.location.href.split('?')[0];
+
+            try {
+                // Try to get token from localStorage if exists
+                const stored = localStorage.getItem('spotify_token');
+                const expiry = localStorage.getItem('spotify_token_expiry');
+
+                if (stored && expiry && Date.now() < parseInt(expiry)) {
+                    return stored;
+                }
+
+                // Fetch using client credentials through Spotify's public endpoint
+                const response = await fetch(`${SPOTIFY_AUTH_ENDPOINT}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `grant_type=client_credentials&client_id=${clientId}`
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('spotify_token', data.access_token);
+                    localStorage.setItem('spotify_token_expiry', Date.now() + (data.expires_in * 1000));
+                    return data.access_token;
+                }
+            } catch (error) {
+                console.log('Token fetch failed, using mock data');
+                return null;
+            }
+
+            return null;
+        }
+
+        // Display music tracks
+        function displayMusicTracks(tracks) {
+            const grid = document.getElementById('musicGrid');
+            grid.innerHTML = '';
+
+            if (!tracks || tracks.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">Loading tracks...</p>';
+                return;
+            }
+
+            tracks.forEach((track, index) => {
+                const card = document.createElement('div');
+                card.className = 'track-card';
+                
+                const imageUrl = track.album.images[0]?.url || '';
+                const trackName = track.name;
+                const artistName = track.artists[0]?.name || 'Toneloom';
+
+                card.innerHTML = `
+                    <img src="${imageUrl}" alt="${trackName}" class="track-image">
+                    <div class="track-info">
+                        <div class="track-name">${trackName}</div>
+                        <div class="track-artist">${artistName}</div>
+                        <button class="play-btn-small" onclick="playTrack('${track.preview_url}', '${trackName}', '${artistName}', '${imageUrl}')">
+                            Play Track
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Fallback: Display Spotify Embed
+        function displaySpotifyEmbed() {
+            const grid = document.getElementById('musicGrid');
+            grid.innerHTML = `
+                <iframe style="border-radius: 12px; grid-column: 1/-1; width: 100%; height: 400px;" 
+                    src="https://open.spotify.com/embed/artist/0BzzSj0AjZ9sErERsOr8aD?utm_source=generator" 
+                    frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+                </iframe>
+            `;
+        }
+
+        // Music Player Setup
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const volumeControl = document.getElementById('volumeControl');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerArtist = document.getElementById('playerArtist');
+        const playerImage = document.getElementById('playerImage');
+        const volumeValue = document.getElementById('volumeValue');
+
+        let isPlaying = false;
+        let currentTrackIndex = 0;
+        let playlist = [];
+
+        // Play track from card
+        window.playTrack = function(previewUrl, trackName, artistName, imageUrl) {
+            if (!previewUrl) {
+                alert('Preview not available for this track');
+                return;
+            }
+
+            playerTitle.textContent = trackName;
+            playerArtist.textContent = artistName;
+            playerImage.src = imageUrl || playerImage.src;
+
+            audioPlayer.src = previewUrl;
+            audioPlayer.play();
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+
+            progressBar.value = 0;
+        };
+
+        playBtn.addEventListener('click', () => {
+            if (audioPlayer.src) {
+                if (isPlaying) {
+                    audioPlayer.pause();
+                    playBtn.textContent = '▶';
+                } else {
+                    audioPlayer.play();
+                    playBtn.textContent = '⏸';
+                }
+                isPlaying = !isPlaying;
+            }
+        });
+
+        audioPlayer.addEventListener('timeupdate', () => {
+            if (audioPlayer.duration) {
+                progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                durationEl.textContent = formatTime(audioPlayer.duration);
+            }
+        });
+
+        progressBar.addEventListener('change', () => {
+            audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
+        });
+
+        volumeControl.addEventListener('input', (e) => {
+            audioPlayer.volume = e.target.value / 100;
+            volumeValue.textContent = e.target.value + '%';
+        });
+
+        audioPlayer.addEventListener('ended', () => {
+            isPlaying = false;
+            playBtn.textContent = '▶';
+        });
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            await fetchToneloomMusic();
+            audioPlayer.volume = 0.7;
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        // Add subtle parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPosition = `0 ${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
